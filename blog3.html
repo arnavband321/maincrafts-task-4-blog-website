@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Introduction to CSS Flexbox - Learn the fundamentals of CSS Flexbox layout">
+    <title>Capture It - Introduction to CSS Flexbox</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Capture It</a>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="index.html#blogs">Blogs</a>
+            <a href="contact.html">Contact</a>
+            <button class="theme-toggle" id="themeToggle">
+                <span class="icon">🌙</span>
+                <span class="text">Dark</span>
+            </button>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </nav>
+
+    <!-- Blog Article -->
+    <article class="blog-article">
+        <div class="article-container">
+            <a href="index.html#blogs" class="back-to-blogs">← Back to Blogs</a>
+            <div class="article-header">
+                <h1>Introduction to CSS Flexbox</h1>
+                <p class="article-meta">Published on June 25, 2024 • 7 min read</p>
+            </div>
+            <div class="article-content">
+                <p>CSS Flexbox (Flexible Box Layout) is a powerful layout system that makes it easy to design flexible, responsive layout structures without using float or positioning. It's a one-dimensional layout method that can arrange items in rows or columns, and it's become an essential tool for modern web development.</p>
+
+                <h2>Flexbox Basics</h2>
+                <p>Flexbox works by applying <code>display: flex</code> to a parent container, which then becomes a flex container. All direct children of this container automatically become flex items. The flex container has two axes: the main axis (horizontal by default) and the cross axis (vertical by default).</p>
+                <pre><code>.container {
+  display: flex;
+}</code></pre>
+
+                <h2>Main Flex Container Properties</h2>
+                <p>Let's explore the key properties you can use on the flex container to control how flex items are arranged:</p>
+
+                <h3>1. flex-direction</h3>
+                <p>This property determines the direction of the main axis. It can be set to <code>row</code> (default), <code>row-reverse</code>, <code>column</code>, or <code>column-reverse</code>.</p>
+                <pre><code>.container {
+  display: flex;
+  flex-direction: row; /* Items flow left to right */
+}
+
+.container {
+  display: flex;
+  flex-direction: column; /* Items flow top to bottom */
+}</code></pre>
+
+                <h3>2. justify-content</h3>
+                <p>This property aligns flex items along the main axis. Common values include <code>flex-start</code>, <code>flex-end</code>, <code>center</code>, <code>space-between</code>, and <code>space-around</code>.</p>
+                <pre><code>.container {
+  display: flex;
+  justify-content: center; /* Items centered horizontally */
+}
+
+.container {
+  display: flex;
+  justify-content: space-between; /* Equal space between items */
+}</code></pre>
+
+                <h3>3. align-items</h3>
+                <p>This property aligns flex items along the cross axis. Values include <code>flex-start</code>, <code>flex-end</code>, <code>center</code>, <code>stretch</code>, and <code>baseline</code>.</p>
+                <pre><code>.container {
+  display: flex;
+  align-items: center; /* Items centered vertically */
+}</code></pre>
+
+                <h3>4. flex-wrap</h3>
+                <p>By default, flex items try to fit on one line. This property allows items to wrap onto multiple lines if needed. Values are <code>nowrap</code> (default), <code>wrap</code>, and <code>wrap-reverse</code>.</p>
+                <pre><code>.container {
+  display: flex;
+  flex-wrap: wrap; /* Items can wrap to next line */
+}</code></pre>
+
+                <h3>5. gap</h3>
+                <p>The gap property specifies the size of the gap between flex items. It's a shorthand for row-gap and column-gap.</p>
+                <pre><code>.container {
+  display: flex;
+  gap: 20px; /* 20px space between items */
+}</code></pre>
+
+                <h2>Flex Item Properties</h2>
+                <p>Flex items also have properties that control their individual behavior within the flex container:</p>
+
+                <h3>1. flex-grow</h3>
+                <p>This property defines how much a flex item should grow relative to other items if there's extra space available. The default is 0 (items won't grow).</p>
+                <pre><code>.item {
+  flex-grow: 1; /* Item will grow to fill available space */
+}</code></pre>
+
+                <h3>2. flex-shrink</h3>
+                <p>This property defines how much a flex item should shrink relative to other items if there's not enough space. The default is 1 (items will shrink).</p>
+                <pre><code>.item {
+  flex-shrink: 0; /* Item won't shrink */
+}</code></pre>
+
+                <h3>3. flex-basis</h3>
+                <p>This property sets the initial size of a flex item before any growing or shrinking occurs.</p>
+                <pre><code>.item {
+  flex-basis: 200px; /* Initial size of 200px */
+}</code></pre>
+
+                <h3>4. flex (shorthand)</h3>
+                <p>The flex property is a shorthand for flex-grow, flex-shrink, and flex-basis. The common value <code>flex: 1</code> is equivalent to <code>flex-grow: 1; flex-shrink: 1; flex-basis: 0%;</code>.</p>
+                <pre><code>.item {
+  flex: 1; /* Grow to fill space */
+}
+
+.item {
+  flex: 0 0 auto; /* Don't grow or shrink */
+}</code></pre>
+
+                <h3>5. align-self</h3>
+                <p>This property allows a flex item to override the align-items value of its parent container.</p>
+                <pre><code>.item {
+  align-self: flex-end; /* This item aligns to bottom */
+}</code></pre>
+
+                <h2>Example Usage</h2>
+                <p>Here's a practical example of using Flexbox to create a responsive navigation bar:</p>
+                <pre><code>.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+}</code></pre>
+
+                <p>And here's an example of a card layout using Flexbox:</p>
+                <pre><code>.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.card {
+  flex: 0 0 calc(33.333% - 2rem);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .card {
+    flex: 0 0 calc(50% - 2rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    flex: 0 0 100%;
+  }
+}</code></pre>
+
+                <h2>Conclusion</h2>
+                <p>CSS Flexbox is an incredibly powerful tool for creating flexible, responsive layouts. It simplifies many common layout challenges that were previously difficult with traditional CSS methods. By mastering Flexbox properties, you'll be able to create complex layouts with minimal code and maintain them more easily. While CSS Grid is better for two-dimensional layouts, Flexbox remains the go-to solution for one-dimensional layouts and is an essential skill for any modern web developer.</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Capture It</h3>
+                <p>Exploring Web Development, Programming, and Modern Technology</p>
+                <div class="social-icons">
+                    <a href="#" title="Twitter">𝕏</a>
+                    <a href="#" title="GitHub">⌘</a>
+                    <a href="#" title="LinkedIn">in</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="index.html#blogs">Blogs</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="blog1.html">HTML Tips</a></li>
+                    <li><a href="blog2.html">Responsive Design</a></li>
+                    <li><a href="blog3.html">CSS Flexbox</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Capture It. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

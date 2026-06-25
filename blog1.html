@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Top 5 HTML Tips for Beginners - Learn essential HTML tips to build better web pages">
+    <title>Capture It - Top 5 HTML Tips for Beginners</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Capture It</a>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="index.html#blogs">Blogs</a>
+            <a href="contact.html">Contact</a>
+            <button class="theme-toggle" id="themeToggle">
+                <span class="icon">🌙</span>
+                <span class="text">Dark</span>
+            </button>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </nav>
+
+    <!-- Blog Article -->
+    <article class="blog-article">
+        <div class="article-container">
+            <a href="index.html#blogs" class="back-to-blogs">← Back to Blogs</a>
+            <div class="article-header">
+                <h1>Top 5 HTML Tips for Beginners</h1>
+                <p class="article-meta">Published on June 25, 2024 • 5 min read</p>
+            </div>
+            <div class="article-content">
+                <p>HTML (HyperText Markup Language) is the foundation of every web page. Whether you're just starting your web development journey or looking to improve your HTML skills, these tips will help you write cleaner, more semantic, and more accessible code.</p>
+
+                <h2>1. Always Use Semantic HTML</h2>
+                <p>Semantic HTML means using the right HTML tags for the right purpose. Instead of using generic <code>&lt;div&gt;</code> elements everywhere, use meaningful tags like <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code>. This improves accessibility and helps search engines understand your content structure.</p>
+                <pre><code>&lt;!-- Bad Practice --&gt;
+&lt;div class="header"&gt;Website Title&lt;/div&gt;
+
+&lt;!-- Good Practice --&gt;
+&lt;header&gt;Website Title&lt;/header&gt;</code></pre>
+
+                <h2>2. Include Alt Text for Images</h2>
+                <p>Always provide descriptive alternative text for your images using the <code>alt</code> attribute. This is crucial for accessibility, as screen readers use this text to describe images to visually impaired users. It also helps with SEO and displays when images fail to load.</p>
+                <pre><code>&lt;img src="sunset.jpg" alt="Beautiful sunset over the ocean with orange and pink sky"&gt;</code></pre>
+
+                <h2>3. Use Proper Heading Hierarchy</h2>
+                <p>HTML headings should follow a logical hierarchy. Start with <code>&lt;h1&gt;</code> for your main page title, then use <code>&lt;h2&gt;</code> for major sections, <code>&lt;h3&gt;</code; for subsections, and so on. Never skip heading levels (like going from h1 to h3), as this confuses both users and search engines.</p>
+                <pre><code>&lt;h1&gt;Main Page Title&lt;/h1&gt;
+  &lt;h2&gt;Section 1&lt;/h2&gt;
+    &lt;h3&gt;Subsection&lt;/h3&gt;
+  &lt;h2&gt;Section 2&lt;/h2&gt;</code></pre>
+
+                <h2>4. Validate Your HTML</h2>
+                <p>Use the W3C Markup Validation Service to check your HTML for errors. Valid HTML ensures your pages render correctly across different browsers and helps you catch syntax errors early. This is especially important when learning HTML best practices.</p>
+
+                <h2>5. Keep Your Code Indented and Organized</h2>
+                <p>Proper indentation makes your HTML much easier to read and maintain. Use consistent indentation (typically 2 or 4 spaces) to show the nesting structure of your elements. This becomes increasingly important as your pages grow more complex.</p>
+                <pre><code>&lt;div class="container"&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Title&lt;/h1&gt;
+    &lt;nav&gt;
+      &lt;a href="#"&gt;Home&lt;/a&gt;
+      &lt;a href="#"&gt;About&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+&lt;/div&gt;</code></pre>
+
+                <h2>Conclusion</h2>
+                <p>Mastering these HTML fundamentals will set you on the path to becoming a better web developer. Remember that HTML is about structure and meaning, while CSS handles presentation and JavaScript adds interactivity. Focus on writing clean, semantic HTML, and you'll build a solid foundation for all your web projects.</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Capture It</h3>
+                <p>Exploring Web Development, Programming, and Modern Technology</p>
+                <div class="social-icons">
+                    <a href="#" title="Twitter">𝕏</a>
+                    <a href="#" title="GitHub">⌘</a>
+                    <a href="#" title="LinkedIn">in</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="index.html#blogs">Blogs</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="blog1.html">HTML Tips</a></li>
+                    <li><a href="blog2.html">Responsive Design</a></li>
+                    <li><a href="blog3.html">CSS Flexbox</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Capture It. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
